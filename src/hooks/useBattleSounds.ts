@@ -4,7 +4,7 @@ import { EnemyType } from '../logic/characters';
 
 const SOUNDS = {
   goblin: require('@assets/sounds/goblin_sound.wav'),
-  orc: require('@assets/sounds/orc_sound.wav'),
+  ork: require('@assets/sounds/ork_sound.wav'),
   troll: require('@assets/sounds/troll_sound.wav'),
   sword: require('@assets/sounds/sword_sound.wav'),
   monsterHurt: require('@assets/sounds/monster_hurt_sound.wav'),
@@ -18,15 +18,15 @@ function replay(player: AudioPlayer) {
 
 export function useBattleSounds() {
   const goblin = useAudioPlayer(SOUNDS.goblin);
-  const orc = useAudioPlayer(SOUNDS.orc);
+  const ork = useAudioPlayer(SOUNDS.ork);
   const troll = useAudioPlayer(SOUNDS.troll);
   const sword = useAudioPlayer(SOUNDS.sword);
   const monsterHurt = useAudioPlayer(SOUNDS.monsterHurt);
   const heroHurt = useAudioPlayer(SOUNDS.heroHurt);
 
   const playEnemyAppear = useCallback(
-    (type: EnemyType) => replay({ goblin, orc, troll }[type]),
-    [goblin, orc, troll],
+    (type: EnemyType) => replay({ goblin, ork, troll }[type]),
+    [goblin, ork, troll],
   );
   const playSword = useCallback(() => replay(sword), [sword]);
   const playMonsterHurt = useCallback(() => replay(monsterHurt), [monsterHurt]);

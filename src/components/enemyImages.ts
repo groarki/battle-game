@@ -12,13 +12,13 @@ export const ENEMY_IMAGES: Record<EnemyType, Record<EnemyPose, ImageSourcePropTy
     hurt: require('@assets/images/goblin_hurt.png'),
     defeated: require('@assets/images/goblin_defeated.png'),
   },
-  orc: {
-    idle: require('@assets/images/orc_idle.png'),
-    thrust: require('@assets/images/orc_thrust.png'),
-    swing: require('@assets/images/orc_swing.png'),
-    block: require('@assets/images/orc_block.png'),
-    hurt: require('@assets/images/orc_hurt.png'),
-    defeated: require('@assets/images/orc_defeated.png'),
+  ork: {
+    idle: require('@assets/images/ork_idle.png'),
+    thrust: require('@assets/images/ork_thrust.png'),
+    swing: require('@assets/images/ork_swing.png'),
+    block: require('@assets/images/ork_block.png'),
+    hurt: require('@assets/images/ork_hurt.png'),
+    defeated: require('@assets/images/ork_defeated.png'),
   },
   troll: {
     idle: require('@assets/images/troll_idle.png'),

@@ -1,27 +1,41 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { ENEMIES, EnemyType } from '../logic/characters';
+import { ENEMY_NAMES, EnemyType } from '../logic/characters';
 import { ENEMY_IMAGES, EnemyPose } from './enemyImages';
 import StaminaBar from './StaminaBar';
 
 type Props = {
   type: EnemyType;
+  strength: number;
+  maxStamina: number;
   stamina: number;
+  highlight?: 'strength' | 'stamina' | null;
   pose?: EnemyPose;
   hidden?: boolean;
 };
 
-export default function Enemy({ type, stamina, pose = 'idle', hidden = false }: Props) {
-  const info = ENEMIES[type];
+export default function Enemy({
+  type,
+  strength,
+  maxStamina,
+  stamina,
+  pose = 'idle',
+  hidden = false,
+  highlight = null,
+}: Props) {
   const shownPose = stamina <= 0 ? 'defeated' : pose;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.name}>{hidden ? '???' : info.name}</Text>
+      <Text style={styles.name}>{hidden ? '???' : ENEMY_NAMES[type]}</Text>
 
-      <Text style={styles.strength}>Siła: {hidden ? '?' : info.strength}</Text>
+      <Text style={[styles.strength, highlight === 'strength' && styles.highlight]}>
+        Siła: {hidden ? '?' : strength}
+      </Text>
 
-      <View style={[styles.bar, hidden && styles.invisible]}>
-        <StaminaBar value={stamina} max={info.maxStamina} />
+      <View
+        style={[styles.bar, hidden && styles.invisible, highlight === 'stamina' && styles.highlightBar]}
+      >
+        <StaminaBar value={stamina} max={maxStamina} />
       </View>
       {hidden ? (
         <View style={[styles.image, styles.mystery]}>
@@ -69,5 +83,13 @@ const styles = StyleSheet.create({
   },
   invisible: {
     opacity: 0,
+  },
+  highlight: {
+    color: '#e67e22',
+    fontWeight: 'bold',
+  },
+  highlightBar: {
+    borderRadius: 8,
+    backgroundColor: '#fff4e5',
   },
 });
