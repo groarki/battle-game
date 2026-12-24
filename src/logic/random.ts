@@ -1,4 +1,3 @@
-import { ENEMY_TYPES, EnemyType } from './characters';
 import { MOVES, Move } from './moves';
 
 function randomInt(min: number, max: number): number {
@@ -7,10 +6,6 @@ function randomInt(min: number, max: number): number {
 
 function randomItem<T>(items: readonly T[]): T {
   return items[randomInt(0, items.length - 1)];
-}
-
-export function randomEnemyType(): EnemyType {
-  return randomItem(ENEMY_TYPES);
 }
 
 export function randomEnemyMove(): Move {
