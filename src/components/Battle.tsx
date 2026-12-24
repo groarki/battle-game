@@ -1,18 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Button, Platform, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { useAppActive } from '../hooks/useAppActive';
+import { useBattleSocket } from '../hooks/useBattleSocket';
 import { useBattleSounds } from '../hooks/useBattleSounds';
 import { useMoveGestures } from '../hooks/useMoveGestures';
+import { BattleEvent, applyBattleEvent } from '../logic/battleEvents';
 import { ENEMY_NAMES, HERO, applyDamage } from '../logic/characters';
 import { GameState } from '../logic/gameState';
 import { MOVE_INFO, Move, resolveExchange } from '../logic/moves';
 import { randomEnemyMove, rollDamage } from '../logic/random';
 import { saveGame } from '../storage/gameStorage';
 import BattleLog from './BattleLog';
+import ConnectionStatusBar from './ConnectionStatusBar';
 import Enemy from './Enemy';
 import EnemySourceBanner from './EnemySourceBanner';
 import GestureHints from './GestureHints';
+import NetworkNotices from './NetworkNotices';
 import Player from './Player';
 import ResultBanner from './ResultBanner';
 
@@ -40,6 +44,7 @@ export default function Battle({ initial, onRestart }: Props) {
   } = game;
   const appActive = useAppActive();
   const { playEnemyAppear, playSword, playMonsterHurt, playHeroHurt } = useBattleSounds();
+  const [highlight, setHighlight] = useState<BattleEvent['type'] | null>(null);
 
   const enemyName = ENEMY_NAMES[enemyType];
 
@@ -48,6 +53,18 @@ export default function Battle({ initial, onRestart }: Props) {
   useEffect(() => {
     saveGame(game);
   }, [game]);
+
+  const handleServerEvent = useCallback((event: BattleEvent) => {
+    setGame((g) => applyBattleEvent(g, event));
+    setHighlight(event.type);
+  }, []);
+  const connection = useBattleSocket(round > 0 && phase !== 'gameOver', handleServerEvent);
+
+  useEffect(() => {
+    if (!highlight) return;
+    const timer = setTimeout(() => setHighlight(null), 1500);
+    return () => clearTimeout(timer);
+  }, [highlight]);
 
   function startRound() {
     if (round === 0) playEnemyAppear(enemyType);
@@ -109,6 +126,7 @@ export default function Battle({ initial, onRestart }: Props) {
   return (
     <View style={styles.container}>
       <EnemySourceBanner source={enemySource} error={enemyError} />
+      <ConnectionStatusBar status={connection} />
 
       <Enemy
         type={enemyType}
@@ -117,6 +135,7 @@ export default function Battle({ initial, onRestart }: Props) {
         stamina={enemyStamina}
         pose={enemyPose}
         hidden={round === 0}
+        highlight={highlight}
       />
 
       <BattleLog latest={log[0]} />
@@ -148,6 +167,13 @@ export default function Battle({ initial, onRestart }: Props) {
       <Player stats={HERO} stamina={heroStamina}  />
 
       <GestureHints activeMove={playerMove} />
+
+      <NetworkNotices
+        connection={connection}
+        enemySource={enemySource}
+        enemyError={enemyError}
+        isNewGame={initial.round === 0}
+      />
     </View>
   );
 }
