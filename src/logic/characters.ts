@@ -10,13 +10,13 @@ export const HERO: CharacterStats = {
   maxStamina: 30,
 };
 
-export type EnemyType = 'orc' | 'goblin' | 'troll';
+export type EnemyType = 'ork' | 'goblin' | 'troll';
 
-export const ENEMY_TYPES: EnemyType[] = ['orc', 'goblin', 'troll'];
+export const ENEMY_TYPES: EnemyType[] = ['ork', 'goblin', 'troll'];
 
 export const ENEMIES: Record<EnemyType, CharacterStats> = {
   goblin: { name: 'Goblin', strength: 2, maxStamina: 18 },
-  orc: { name: 'Ork', strength: 3, maxStamina: 24 },
+  ork: { name: 'Ork', strength: 3, maxStamina: 24 },
   troll: { name: 'Troll', strength: 4, maxStamina: 32 },
 };
 
